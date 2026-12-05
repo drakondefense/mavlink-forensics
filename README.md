@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/drakon-banner.png" alt="Drakon Defense — mavlink-forensics" width="900"></p>
+
 # mavlink-forensics
 
 **After-the-flight forensics for MAVLink drones.** `mavforensics` reads a telemetry log (`.tlog`) and tells you, frame by frame, how the link was authenticated:
@@ -84,3 +86,7 @@ Issues and PRs welcome — especially real-world logs (scrubbed) that it misread
 ## License
 
 Apache License 2.0. © 2026 Drakon Defense LLC.
+
+---
+
+Built by [Drakon Defense](https://drakondefense.com): drone security before, during and after the flight. *Guard the fleet. Own the sky.*
