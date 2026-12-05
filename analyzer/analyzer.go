@@ -160,8 +160,11 @@ func AnalyzeTlog(data []byte, opt Options) (Report, error) {
 
 	for i := 0; i+8 < len(data); {
 		usec := binary.BigEndian.Uint64(data[i : i+8])
+		if usec > math.MaxInt64 { // hostile or corrupt record: clamp instead of wrapping negative
+			usec = math.MaxInt64
+		}
 		p := i + 8
-		when := time.UnixMicro(int64(usec)).UTC()
+		when := time.UnixMicro(int64(usec)).UTC() // #nosec G115 -- clamped to MaxInt64 above
 		switch data[p] {
 		case mavlink.STX:
 			f, n, err := mavlink.Decode(data[p:])
