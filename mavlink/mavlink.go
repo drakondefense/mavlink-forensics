@@ -41,7 +41,10 @@ func Timestamp(t time.Time) uint64 {
 }
 
 // TimeOf converts a signing timestamp back to wall-clock time.
-func TimeOf(ts uint64) time.Time { return Epoch.Add(time.Duration(ts) * 10 * time.Microsecond) }
+func TimeOf(ts uint64) time.Time {
+	ts &= maxTS48                                                      // signing timestamps are 48-bit, so this always fits in int64
+	return Epoch.Add(time.Duration(int64(ts)) * 10 * time.Microsecond) // #nosec G115 -- masked to 48 bits above
+}
 
 // Frame is a decoded MAVLink 2 frame.
 type Frame struct {
@@ -193,7 +196,9 @@ func Encode(f Frame, key []byte, linkID byte, ts uint64) ([]byte, error) {
 		}
 		flags |= FlagSigned
 	}
-	buf := []byte{STX, byte(len(p)), flags, f.CompatFlags, f.Seq, f.SysID, f.CompID, byte(f.MsgID), byte(f.MsgID >> 8), byte(f.MsgID >> 16)}
+	// Lengths and ids are range-checked above (payload <= 255, id < 2^24).
+	id := binary.LittleEndian.AppendUint32(nil, f.MsgID)
+	buf := []byte{STX, uint8(len(p)), flags, f.CompatFlags, f.Seq, f.SysID, f.CompID, id[0], id[1], id[2]} // #nosec G115 -- len(p) <= 255 checked above
 	buf = append(buf, p...)
 	buf = binary.LittleEndian.AppendUint16(buf, checksum(buf[1:], extra))
 	if key == nil {
