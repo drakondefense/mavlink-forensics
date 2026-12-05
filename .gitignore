@@ -1,0 +1,5 @@
+/mavforensics
+/mavforensics.exe
+/dist/
+*.key
+testdata/fuzz/
