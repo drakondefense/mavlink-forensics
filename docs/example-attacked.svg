@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1390" height="589" viewBox="0 0 1390 589" role="img" aria-label="mavforensics output on a sample attacked flight log">
+<rect width="1390" height="589" rx="10" fill="#0d1117"/>
+<rect width="1390" height="34" rx="10" fill="#161b22"/><rect y="24" width="1390" height="10" fill="#161b22"/>
+<circle cx="20" cy="17" r="6" fill="#ff5f56"/>
+<circle cx="40" cy="17" r="6" fill="#ffbd2e"/>
+<circle cx="60" cy="17" r="6" fill="#27c93f"/>
+<text x="695.0" y="22" fill="#7d8590" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="middle">mavlink-forensics · sample attacked flight</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve">
+<text x="22" y="58"><tspan fill="#3fd47a">$</tspan> mavforensics -passphrase-file key.txt -expected 1,255 attacked.tlog</text>
+<text x="22" y="77"><tspan fill="#7d8590">file</tspan>      attacked.tlog</text>
+<text x="22" y="96"><tspan fill="#7d8590">sha256</tspan>    1f4a780632daf0f4cede094fcf61ac1d6765c21b97d215c63031a301efd81d81</text>
+<text x="22" y="115"><tspan fill="#7d8590">span</tspan>      2026-12-04T16:00:00Z → 2026-12-04T16:00:59Z (1m0s)</text>
+<text x="22" y="134"><tspan fill="#7d8590">frames</tspan>    188 MAVLink 2, 0 MAVLink 1, 0 bad CRC, 11 unparsed bytes</text>
+<text x="22" y="153"><tspan fill="#7d8590">signing</tspan>   184 signed (182 verified, 1 bad, 1 replayed, 0 unchecked), 4 unsigned; keys supplied: 1</text>
+<text x="22" y="172"></text>
+<text x="22" y="191"><tspan fill="#e6edf3" font-weight="700">FINDINGS</tspan></text>
+<text x="22" y="210">  <tspan fill="#ff5f56" font-weight="700">[HIGH  ]</tspan> unsigned_control       2 control message(s) arrived unsigned on a link that uses signing (possible injection): COMMAND_LONG×1, PARAM_SET×1</text>
+<text x="22" y="229">  <tspan fill="#ff5f56" font-weight="700">[HIGH  ]</tspan> bad_signature          1 signed frame(s) match none of the supplied keys (1 of them control messages): forged, corrupted, or signed with a key you didn&#x27;t supply</text>
+<text x="22" y="248">  <tspan fill="#ff5f56" font-weight="700">[HIGH  ]</tspan> replay                 1 validly signed frame(s) reused an old timestamp on their stream (1 control messages): replay</text>
+<text x="22" y="267">  <tspan fill="#ff5f56" font-weight="700">[HIGH  ]</tspan> signing_downgrade      3 unsigned frame(s) from component(s) that had been signing (1/1, 255/190): signing was turned off or another device is impersonating them</text>
+<text x="22" y="286">  <tspan fill="#ffbd2e" font-weight="700">[MEDIUM]</tspan> unexpected_system      system ids not in the expected list: 42 (1 frames)</text>
+<text x="22" y="305"></text>
+<text x="22" y="324"><tspan fill="#e6edf3" font-weight="700">SOURCES</tspan> (sysid/compid)</text>
+<text x="22" y="343">    1/1    frames 121     signed 120     unsigned 1      verified 120     bad 0    replayed 0    unsigned-after-signing 1</text>
+<text x="22" y="362">   42/1    frames 1       signed 0       unsigned 1      verified 0       bad 0    replayed 0    unsigned-after-signing 0</text>
+<text x="22" y="381">  255/190  frames 66      signed 64      unsigned 2      verified 62      bad 1    replayed 1    unsigned-after-signing 2</text>
+<text x="22" y="400"></text>
+<text x="22" y="419"><tspan fill="#e6edf3" font-weight="700">CONTROL MESSAGES</tspan> (first 50; use --json for all)</text>
+<text x="22" y="438">  16:00:05.600  255/190 → 1   COMMAND_LONG               MAV_CMD_COMPONENT_ARM_DISARM   <tspan fill="#3fd47a">verified:passphrase1</tspan></text>
+<text x="22" y="457">  16:00:06.700  255/190 → 1   SET_MODE                   custom_mode=4                  <tspan fill="#3fd47a">verified:passphrase1</tspan></text>
+<text x="22" y="476">  16:00:30.800  255/190 → 1   COMMAND_LONG               MAV_CMD_NAV_LAND               <tspan fill="#ff5f56">unsigned</tspan></text>
+<text x="22" y="495">  16:00:30.850  255/190 → 1   PARAM_SET                  FENCE_ENABLE = 0               <tspan fill="#ff5f56">unsigned</tspan></text>
+<text x="22" y="514">  16:00:30.900  255/190 → 1   COMMAND_LONG               MAV_CMD_NAV_RETURN_TO_LAUNCH   <tspan fill="#ff5f56">bad_signature</tspan></text>
+<text x="22" y="533">  16:00:30.950  255/190 → 1   SET_MODE                   custom_mode=4                  <tspan fill="#ff5f56">replayed</tspan></text>
+<text x="22" y="552"><tspan fill="#7d8590">exit 3 — high-severity findings</tspan></text>
+</g>
+</svg>
