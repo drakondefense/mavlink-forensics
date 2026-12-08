@@ -14,7 +14,7 @@
 
 It works with ArduPilot, PX4 and any MAVLink 2 system, and needs nothing but the log file (and, for signature checks, the signing key or passphrase).
 
-> Status: early (v0.1). Tested against frames produced by **pymavlink**, the MAVLink reference implementation. Please open an issue with any log it gets wrong.
+> Status: early — [v0.1.0](https://github.com/drakondefense/mavlink-forensics/releases/tag/v0.1.0) is the first release. Tested against frames produced by **pymavlink**, the MAVLink reference implementation. Please open an issue with any log it gets wrong.
 
 ## Why
 
